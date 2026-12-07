@@ -6,43 +6,177 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Grades</title>
     <style>
-        table,
-        th,
-        td {
-            border: 1px solid green;
-            border-collapse: collapse;
-            padding: 5px;
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f4f7f6;
+            color: #333;
+            margin: 0;
+            padding: 30px 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Form Card Styling */
+        .form-container {
+            background-color: #ffffff;
+            padding: 20px 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+            justify-content: center;
+            max-width: 950px;
+            width: 100%;
+            margin-bottom: 15px;
+        }
+
+        .form-container label {
+            font-weight: 600;
+            font-size: 14px;
+            color: #2c3e50;
+        }
+
+        .form-container input[type="text"] {
+            padding: 8px 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .form-container input[type="text"]:focus {
+            outline: none;
+            border-color: #2e7d32;
+            box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.15);
+        }
+
+        /* Buttons */
+        button {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
+        }
+
+        button:active {
+            transform: scale(0.97);
+        }
+
+        #btnSave {
+            background-color: #2e7d32;
+            color: white;
+        }
+
+        #btnSave:hover {
+            background-color: #1b5e20;
+        }
+        
+        td button {
+            padding: 5px 10px;
+            font-size: 12px;
+            margin: 0 3px;
+            color: white;
+        }
+
+        td button:first-child {
+            background-color: #0288d1; 
+        }
+
+        td button:first-child:hover {
+            background-color: #01579b;
+        }
+
+        td button:last-child {
+            background-color: #d32f2f; 
+        }
+
+        td button:last-child:hover {
+            background-color: #b71c1c;
         }
 
         #message {
-            color: darkgreen;
-            margin-top: auto;
+            color: #2e7d32;
+            font-weight: 600;
+            min-height: 24px;
+            margin-bottom: 15px;
+            font-size: 15px;
+        }
+
+        /* Table Styling */
+        table {
+            width: 100%;
+            max-width: 950px;
+            border-collapse: collapse;
+            background-color: #ffffff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            border: none;
+        }
+
+        th {
+            background-color: #2e7d32;
+            color: white;
+            text-align: left;
+            padding: 12px 15px;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border: none;
+        }
+
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #eeeeee;
+            border-left: none;
+            border-right: none;
+            font-size: 14px;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9fbf9;
+        }
+
+        tr:hover {
+            background-color: #edf7ed;
         }
     </style>
 </head>
 
 <body>
-    <center>
-        <div class="form-container">
-            <label for="txtLRN">LRN </label>
-            <input type="text" id="txtLRN">
+    <div class="form-container">
+        <label for="txtLRN">LRN</label>
+        <input type="text" id="txtLRN">
 
-            <label for="txtSection">Section</label>
-            <input type="text" id="txtSection">
+        <label for="txtSection">Section</label>
+        <input type="text" id="txtSection">
 
-            <label for="txtName">Name </label>
-            <input type="text" id="txtName">
+        <label for="txtName">Name</label>
+        <input type="text" id="txtName">
 
-            <label for="txtSubject">Subject </label>
-            <input type="text" id="txtSubject">
+        <label for="txtSubject">Subject</label>
+        <input type="text" id="txtSubject">
 
-            <label for="txtGrade">Grade </label>
-            <input type="text" id="txtGrade" style="width: 60px;">
-            <button id="btnSave">Save</button>
-        </div>
+        <label for="txtGrade">Grade</label>
+        <input type="text" id="txtGrade" style="width: 70px;">
+        
+        <button id="btnSave">Save</button>
+    </div>
 
-        <div id="message"></div>
-        <table border="1">
+    <div id="message"></div>
+
+    <table>
+        <thead>
             <tr>
                 <th>LRN</th>
                 <th>Section</th>
@@ -51,9 +185,10 @@
                 <th>Grade</th>
                 <th>Action</th>
             </tr>
-            <tbody id="tableBody"></tbody>
-        </table>
-    </center>
+        </thead>
+        <tbody id="tableBody"></tbody>
+    </table>
+
     <script>
         var txtLRN = document.getElementById("txtLRN");
         var txtSection = document.getElementById("txtSection");
@@ -65,6 +200,7 @@
         var message = document.getElementById("message");
         var grades = JSON.parse(localStorage.getItem("grades")) || [];
         var selectedIndex = -1;
+
         function showGrades() {
             tableBody.textContent = "";
             for (var i = 0; i < grades.length; i++) {
@@ -80,7 +216,7 @@
 
                 function makeUpdateButton(index) {
                     var button = document.createElement("button");
-                    button.textContent = "update";
+                    button.textContent = "Update";
                     button.addEventListener("click", function () {
                         loadForUpdate(index);
                     })
@@ -102,57 +238,55 @@
                     txtName.value = grades[index].name;
                     txtSubject.value = grades[index].subject;
                     txtGrade.value = grades[index].grade;
-                    btnSave.value = "Update";
+                    btnSave.textContent = "Update";
                     message.textContent = "Change the values, then click the update button above the table.";
-
                 }
             }
         }
 
-        function deleteGrade(index){
+        function deleteGrade(index) {
             var sure = confirm("Delete record of " + grades[index].name + "?");
-            if (!sure){
+            if (!sure) {
                 return;
             }
             grades.splice(index, 1);
-            if (selectedIndex === index){
+            if (selectedIndex === index) {
                 selectedIndex = -1;
-                btnSave.value = "Save";
+                btnSave.textContent = "Save";
                 txtLRN.value = "";
                 txtSection.value = "";
                 txtName.value = "";
                 txtSubject.value = "";
                 txtGrade.value = "";
-            }else if(selectedIndex > index){
-                selectedIndex = selectedIndex -1;
+            } else if (selectedIndex > index) {
+                selectedIndex = selectedIndex - 1;
             }
-            localStorage.setItem("grades",JSON.stringify(grades));
+            localStorage.setItem("grades", JSON.stringify(grades));
             message.textContent = "Deleted";
             showGrades();
         }
+
         function saveGrade() {
             var lrn = txtLRN.value.trim();
             var section = txtSection.value.trim();
             var name = txtName.value.trim();
             var subject = txtSubject.value.trim();
-            var grade = txtGrade.value.trim()
+            var grade = txtGrade.value.trim();
             if (lrn === "" || section === "" || name === "" || subject === "" || grade === "") {
-                message.textContent = "Please bro fill in all the boxes.";
+                message.textContent = "Please fill in all the boxes.";
                 return;
             }
             var record = { lrn: lrn, section: section, name: name, subject: subject, grade: grade };
             if (selectedIndex === -1) {
                 grades.push(record);
                 message.textContent = "Saved";
-
             } else {
                 grades[selectedIndex] = record;
                 message.textContent = "Updated";
                 selectedIndex = -1;
-                btnSave.value = "save";
+                btnSave.textContent = "Save";
             }
             localStorage.setItem("grades", JSON.stringify(grades));
-            message.textContent = "saved";
             txtLRN.value = "";
             txtSection.value = "";
             txtName.value = "";
@@ -162,9 +296,6 @@
         }
         btnSave.addEventListener("click", saveGrade);
         showGrades();
-
-    
-
     </script>
 </body>
 
